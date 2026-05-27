@@ -1,0 +1,529 @@
+@keyframes crt-flicker {
+  0% { opacity: 0.985; }
+  50% { opacity: 1.0; }
+  100% { opacity: 0.99; }
+}
+
+@keyframes anomaly-bg-pulse {
+  0% { background-color: #160000; }
+  50% { background-color: #2e0000; }
+  100% { background-color: #160000; }
+}
+
+body {
+  background-color: #008080;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden; 
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  transition: background-color 2s;
+  animation: crt-flicker 0.25s infinite;
+  position: relative;
+}
+
+body.anomaly-pulse {
+  animation: crt-flicker 0.15s infinite, anomaly-bg-pulse 4s infinite !important;
+}
+
+/* Premium CRT Scanlines Overlay */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%), 
+              linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.015), rgba(0, 0, 255, 0.03));
+  background-size: 100% 4px, 6px 100%;
+  z-index: 999999;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.desktop-icons {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: absolute;
+  z-index: 1;
+}
+
+.icon {
+  width: 75px;
+  text-align: center;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.icon svg {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 5px;
+  filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.4));
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.icon:hover svg {
+  transform: scale(1.15);
+}
+
+.icon span {
+  background-color: transparent;
+  padding: 2px;
+  font-size: 11px;
+}
+
+.icon:hover span {
+  background-color: #000080; 
+}
+
+.window {
+  position: absolute;
+  z-index: 10;
+  background: #bfbfbf;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #808080;
+  border-bottom: 2px solid #808080;
+  padding: 3px;
+  box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+  will-change: transform, left, top;
+}
+
+.title-bar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: white;
+  padding: 3px 5px;
+  font-weight: bold;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-bar-controls button, .close-btn {
+  background: #bfbfbf;
+  border-top: 1px solid #fff;
+  border-left: 1px solid #fff;
+  border-right: 1px solid #000;
+  border-bottom: 1px solid #000;
+  font-size: 9px;
+  font-weight: bold;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.window-body {
+  padding: 8px;
+  font-size: 12px;
+}
+
+.popup-error {
+  width: 250px;
+  z-index: 999;
+}
+
+.anomaly-window {
+  width: 280px;
+  z-index: 1000;
+}
+
+.anomaly-window .title-bar {
+  background: linear-gradient(90deg, red, darkred) !important;
+}
+
+#cmd-window {
+  display: none;
+  width: 450px;
+  top: 150px;
+  left: 200px;
+}
+
+.cmd-body {
+  background-color: black !important;
+  color: #00ff00 !important; 
+  font-family: monospace;
+  padding: 10px;
+  height: 200px;
+  overflow-y: auto;
+}
+
+.cmd-input-line {
+  display: flex;
+  align-items: center;
+}
+
+#cmd-input {
+  background: transparent;
+  border: none;
+  color: #00ff00;
+  font-family: monospace;
+  font-size: 14px;
+  outline: none;
+  flex-grow: 1;
+  margin-left: 5px;
+}
+
+#notepad-window {
+  display: none;
+  width: 300px;
+  top: 80px;
+  left: 400px;
+}
+
+.taskbar {
+  margin-top: auto;
+  height: 30px;
+  background: #bfbfbf;
+  border-top: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  z-index: 10000;
+}
+
+.start-button {
+  font-weight: bold;
+  height: 22px;
+  background: #bfbfbf;
+  border-top: 1px solid #fff;
+  border-left: 1px solid #fff;
+  border-right: 1px solid #000;
+  border-bottom: 1px solid #000;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 2px;
+  padding: 0 6px;
+}
+
+#start-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  font-family: monospace;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+@keyframes screen-shake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-3px, 2px) rotate(-1deg); }
+  20% { transform: translate(2px, -3px) rotate(1deg); }
+  30% { transform: translate(-1px, -2px) rotate(0deg); }
+  40% { transform: translate(3px, 1px) rotate(1deg); }
+  50% { transform: translate(-2px, 3px) rotate(-1deg); }
+  60% { transform: translate(1px, -1px) rotate(0deg); }
+  70% { transform: translate(-3px, -2px) rotate(1deg); }
+  80% { transform: translate(2px, 2px) rotate(-1deg); }
+  90% { transform: translate(-1px, 3px) rotate(0deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.glitch-shake {
+  animation: screen-shake 0.4s ease-in-out !important;
+}
+
+@keyframes window-close-anim {
+  0% { transform: scale(1) rotate(var(--current-rotation, 0deg)); opacity: 1; filter: invert(0); }
+  50% { transform: scale(0.6) rotate(calc(var(--current-rotation, 0deg) - 15deg)); opacity: 0.7; filter: invert(1) hue-rotate(90deg); }
+  100% { transform: scale(0) rotate(calc(var(--current-rotation, 0deg) + 30deg)); opacity: 0; filter: invert(1) hue-rotate(180deg); }
+}
+
+.window-closing {
+  animation: window-close-anim 0.3s forwards cubic-bezier(0.6, -0.28, 0.735, 0.045) !important;
+  pointer-events: none;
+}
+
+/* Äkta kromatisk aberration (RGB Split) och tearing för hårda krockar */
+@keyframes glitch-tear-anim {
+  0% { 
+    clip-path: inset(0 0 0 0); 
+    transform: translate(0, 0) rotate(var(--current-rotation, 0deg));
+    filter: drop-shadow(2px 0px 0px rgba(255,0,0,0.75)) drop-shadow(-2px 0px 0px rgba(0,255,255,0.75)) invert(0); 
+  }
+  15% { 
+    clip-path: inset(10% 0 60% 0); 
+    transform: translate(-6px, -3px) rotate(calc(var(--current-rotation, 0deg) + 1.5deg));
+    filter: drop-shadow(4px 0px 0px rgba(255,0,0,0.9)) drop-shadow(-4px 0px 0px rgba(0,255,255,0.9)) invert(1) hue-rotate(90deg); 
+  }
+  30% { 
+    clip-path: inset(50% 0 20% 0); 
+    transform: translate(5px, 4px) rotate(calc(var(--current-rotation, 0deg) - 2deg));
+    filter: drop-shadow(-3px 0px 0px rgba(255,0,0,0.8)) drop-shadow(3px 0px 0px rgba(0,255,255,0.8)) invert(0); 
+  }
+  45% { 
+    clip-path: inset(0% 0 75% 0); 
+    transform: translate(-3px, 2px) rotate(calc(var(--current-rotation, 0deg) + 1deg));
+    filter: drop-shadow(3px 0px 0px rgba(255,0,0,0.95)) drop-shadow(-3px 0px 0px rgba(0,255,255,0.95)) invert(1) hue-rotate(180deg); 
+  }
+  60% { 
+    clip-path: inset(70% 0 5% 0); 
+    transform: translate(4px, -4px) rotate(calc(var(--current-rotation, 0deg) - 1.5deg));
+    filter: drop-shadow(2px 0px 0px rgba(255,0,0,0.8)) drop-shadow(-2px 0px 0px rgba(0,255,255,0.8)) invert(0); 
+  }
+  75% { 
+    clip-path: inset(25% 0 45% 0); 
+    transform: translate(-4px, 3px) rotate(calc(var(--current-rotation, 0deg) + 2deg));
+    filter: drop-shadow(4px 0px 0px rgba(255,0,0,0.9)) drop-shadow(-4px 0px 0px rgba(0,255,255,0.9)) invert(1) hue-rotate(270deg); 
+  }
+  90% { 
+    clip-path: inset(80% 0 0% 0); 
+    transform: translate(3px, -2px) rotate(calc(var(--current-rotation, 0deg) - 0.5deg));
+    filter: drop-shadow(-2px 0px 0px rgba(255,0,0,0.75)) drop-shadow(2px 0px 0px rgba(0,255,255,0.75)) invert(0); 
+  }
+  100% { 
+    clip-path: inset(0 0 0 0); 
+    transform: translate(0, 0) rotate(var(--current-rotation, 0deg));
+    filter: drop-shadow(2px 0px 0px rgba(255,0,0,0.75)) drop-shadow(-2px 0px 0px rgba(0,255,255,0.75)) invert(0); 
+  }
+}
+
+.window-glitching {
+  animation: glitch-tear-anim 0.25s infinite linear !important;
+  z-index: 10005 !important;
+}
+
+/* Mildare, krypande elektromagnetisk störning vid närkontakt med musen */
+@keyframes hover-glitch-anim {
+  0% { 
+    transform: translate(0, 0) rotate(var(--current-rotation, 0deg));
+    filter: drop-shadow(1px 0px 0px rgba(255,0,0,0.4)) drop-shadow(-1px 0px 0px rgba(0,255,255,0.4));
+  }
+  25% { 
+    transform: translate(-1px, 1px) rotate(calc(var(--current-rotation, 0deg) + 0.4deg));
+    filter: drop-shadow(1.5px 0px 0px rgba(255,0,0,0.5)) drop-shadow(-1.5px 0px 0px rgba(0,255,255,0.5));
+  }
+  50% { 
+    transform: translate(1px, -1px) rotate(calc(var(--current-rotation, 0deg) - 0.4deg));
+    filter: drop-shadow(1px 0px 0px rgba(255,0,0,0.4)) drop-shadow(-1px 0px 0px rgba(0,255,255,0.4));
+  }
+  75% { 
+    transform: translate(-0.5px, -0.5px) rotate(calc(var(--current-rotation, 0deg) + 0.2deg));
+    filter: drop-shadow(1.5px 0px 0px rgba(255,0,0,0.5)) drop-shadow(-1.5px 0px 0px rgba(0,255,255,0.5));
+  }
+  100% { 
+    transform: translate(0, 0) rotate(var(--current-rotation, 0deg));
+    filter: drop-shadow(1px 0px 0px rgba(255,0,0,0.4)) drop-shadow(-1px 0px 0px rgba(0,255,255,0.4));
+  }
+}
+
+.window-hover-glitch {
+  animation: hover-glitch-anim 0.15s infinite ease-in-out !important;
+}
+
+.corrupt-dos-window {
+  width: 320px;
+  background: black !important;
+  border-top: 2px solid #ff4d4d !important;
+  border-left: 2px solid #ff4d4d !important;
+  border-right: 2px solid #800000 !important;
+  border-bottom: 2px solid #800000 !important;
+  box-shadow: 5px 5px 15px rgba(255, 0, 0, 0.45) !important;
+  z-index: 950 !important;
+}
+
+.corrupt-dos-window .title-bar {
+  background: linear-gradient(90deg, #800000, #ff0000) !important;
+  color: white !important;
+}
+
+.corrupt-dos-window .title-bar-controls button {
+  background: #ff4d4d !important;
+  color: black !important;
+  border-top: 1px solid #ff9999 !important;
+  border-left: 1px solid #ff9999 !important;
+  border-right: 1px solid #330000 !important;
+  border-bottom: 1px solid #330000 !important;
+}
+
+.corrupt-dos-body {
+  background-color: black !important;
+  color: #ff3333 !important;
+  text-shadow: 0 0 4px #ff0000, 0 0 8px rgba(255, 0, 0, 0.5);
+  font-family: 'Courier New', Courier, monospace !important;
+  padding: 10px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.corrupt-dos-body pre {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.15;
+  font-weight: bold;
+  white-space: pre;
+  text-align: left;
+}
+
+/* Fullskärms BSOD (Blåskärm) */
+.bsod-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #0000aa;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 4vw;
+  box-sizing: border-box;
+  z-index: 9999999;
+  text-align: left;
+  user-select: none;
+  cursor: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition: background-color 0.1s;
+}
+
+/* Röd flimmer-effekt när blåskärmen är korrupt */
+.bsod-corrupt {
+  background-color: #880000 !important;
+  animation: bsod-glitch-shake 0.12s infinite !important;
+}
+
+@keyframes bsod-glitch-shake {
+  0% { transform: translate(0, 0) scale(1); filter: invert(0); }
+  20% { transform: translate(-4px, 2px) scale(1.005); }
+  40% { transform: translate(3px, -3px) scale(0.995) invert(0.05); }
+  60% { transform: translate(-2px, -2px) scale(1); }
+  80% { transform: translate(4px, 3px) scale(1.008) invert(0.08); }
+  100% { transform: translate(0, 0) scale(1); filter: invert(0); }
+}
+
+.bsod-title {
+  background-color: #ffffff;
+  color: #0000aa;
+  display: inline-block;
+  padding: 2px 15px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  align-self: center;
+}
+
+.bsod-corrupt .bsod-title {
+  background-color: #ffffff !important;
+  color: #880000 !important;
+}
+
+.bsod-letter-float {
+  display: inline-block;
+  animation: bsod-float-anim 3s ease-in-out infinite alternate;
+}
+
+@keyframes bsod-float-anim {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(var(--float-y, -12px)) rotate(var(--float-r, 4deg)); }
+}
+
+/* Interaktiva ASCII Popups inuti BSOD */
+.ascii-popup {
+  position: absolute;
+  background-color: #0000aa;
+  color: #ffffff;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: bold;
+  padding: 0;
+  margin: 0;
+  box-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+  z-index: 99999999;
+  user-select: none;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M0,0 L0,11 L3,8 L8,13 L10,11 L5,6 L9,6 Z' fill='white' stroke='black' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E"), default !important;
+}
+
+/* Färgändring vid korrupt röd blåskärm */
+.bsod-corrupt .ascii-popup {
+  background-color: #880000 !important;
+  color: #ffcccc !important;
+  box-shadow: 10px 10px 0px rgba(0,0,0,0.7);
+}
+
+.ascii-popup pre {
+  margin: 0;
+  padding: 10px;
+  white-space: pre;
+}
+
+/* Klickbara retro ASCII-knappar */
+.ascii-btn {
+  color: #ffff00;
+  cursor: pointer;
+  display: inline-block;
+  font-weight: bold;
+  transition: background-color 0.1s, color 0.1s;
+}
+
+.ascii-btn:hover {
+  background-color: #ffffff;
+  color: #0000aa !important;
+}
+
+.bsod-corrupt .ascii-btn {
+  color: #ff3333;
+}
+
+.bsod-corrupt .ascii-btn:hover {
+  background-color: #ffffff;
+  color: #880000 !important;
+}
+
+/* Snygg, pixlig retro muspekare för BSOD-skärmen */
+.bsod-overlay {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M0,0 L0,11 L3,8 L8,13 L10,11 L5,6 L9,6 Z' fill='white' stroke='black' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E"), default !important;
+}
+
+/* Extrema stilar för Tomrumsinversionen (Void Meltdown) */
+.bsod-void-melt {
+  background-color: #000000 !important;
+  color: #ff3333 !important;
+  text-shadow: 0 0 5px #ff0000, 0 0 10px rgba(255, 0, 0, 0.7);
+  animation: bsod-glitch-shake 0.07s infinite, bsod-void-flicker 0.15s infinite !important;
+}
+
+@keyframes bsod-void-flicker {
+  0% { opacity: 0.95; }
+  50% { opacity: 1.0; }
+  100% { opacity: 0.97; }
+}
+
+.bsod-void-melt .bsod-title {
+  background-color: #ff3333 !important;
+  color: #000000 !important;
+  box-shadow: 0 0 10px #ff0000;
+}
+
+/* Svävande, roterande ASCII-popups under inversionen */
+.ascii-popup-float {
+  animation: ascii-popup-spin-float 5s infinite ease-in-out alternate !important;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.6) !important;
+  border: 2px solid #ff3333 !important;
+}
+
+@keyframes ascii-popup-spin-float {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  25% { transform: translate(-45px, 35px) rotate(15deg) scale(1.08); }
+  50% { transform: translate(55px, -45px) rotate(-22deg) scale(0.92); }
+  75% { transform: translate(-35px, -25px) rotate(12deg) scale(1.05); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero-G OS: Anomaly</title>
+  <!-- Länka till CSS-filen -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Startskärm -->
+  <div id="start-overlay">
+    [ KLICKA HÄR FÖR ATT STARTA SYSTEMET ]
+  </div>
+
+  <!-- Ljudfiler -->
+  <audio id="startup-sound" src="xp.mp3"></audio>
+  <audio id="popup-sound" src="popup.mp3"></audio>
+
+  <!-- Skrivbordsikoner -->
+  <div class="desktop-icons">
+    <div class="icon" open-target="notepad-window">
+      <!-- Crisp Retro Notepad SVG Icon -->
+      <svg viewBox="0 0 32 32" width="32" height="32">
+        <rect x="6" y="2" width="20" height="28" rx="2" fill="#fefeb3" stroke="#000" stroke-width="2" />
+        <rect x="4" y="6" width="4" height="2" fill="#7f7f7f" />
+        <rect x="4" y="12" width="4" height="2" fill="#7f7f7f" />
+        <rect x="4" y="18" width="4" height="2" fill="#7f7f7f" />
+        <rect x="4" y="24" width="4" height="2" fill="#7f7f7f" />
+        <line x1="11" y1="8" x2="21" y2="8" stroke="#337ab7" stroke-width="1.5" />
+        <line x1="11" y1="13" x2="21" y2="13" stroke="#337ab7" stroke-width="1.5" />
+        <line x1="11" y1="18" x2="21" y2="18" stroke="#337ab7" stroke-width="1.5" />
+        <line x1="11" y1="23" x2="21" y2="23" stroke="#337ab7" stroke-width="1.5" />
+        <path d="M22 22 L27 17 L25 15 L20 20 Z" fill="#ffcc00" stroke="#000" stroke-width="1" />
+        <polygon points="27,17 29,19 27,21" fill="#ff3333" />
+      </svg>
+      <span>Anteckningar</span>
+    </div>
+    <div class="icon" open-target="cmd-window">
+      <!-- Crisp Retro Monitor/CMD SVG Icon -->
+      <svg viewBox="0 0 32 32" width="32" height="32">
+        <rect x="3" y="3" width="26" height="18" rx="1" fill="#bfbfbf" stroke="#000" stroke-width="2" />
+        <rect x="6" y="6" width="20" height="12" fill="#000" />
+        <text x="8" y="14" fill="#00ff00" font-family="monospace" font-size="8" font-weight="bold">&gt;_</text>
+        <polygon points="12,21 20,21 22,25 10,25" fill="#808080" stroke="#000" stroke-width="2" />
+        <line x1="8" y1="26" x2="24" y2="26" stroke="#000" stroke-width="2" />
+      </svg>
+      <span>MS-DOS Prompt</span>
+    </div>
+  </div>
+
+  <!-- NOTEPAD -->
+  <div class="window" id="notepad-window">
+    <div class="title-bar drag-handle">
+      <div class="title-bar-text">system_status.txt</div>
+      <div class="title-bar-controls">
+        <button class="close-btn">X</button>
+      </div>
+    </div>
+    <div class="window-body">
+      <textarea rows="4" style="width: 93%; resize: none; font-family: monospace;" readonly>KRITISKT FEL:
+Gravitations-kärnan är instabil.
+Kör kommandot i MS-DOS:
+gravity.stabilize</textarea>
+    </div>
+  </div>
+
+  <!-- CMD -->
+  <div class="window" id="cmd-window">
+    <div class="title-bar drag-handle">
+      <div class="title-bar-text">MS-DOS Prompt</div>
+      <div class="title-bar-controls">
+        <button class="close-btn">X</button>
+      </div>
+    </div>
+    <div class="window-body cmd-body" onclick="document.getElementById('cmd-input').focus()">
+      <div id="cmd-history">Microsoft(R) Windows 98<br><br>C:\WINDOWS></div>
+      <div class="cmd-input-line">
+        <span>C:\WINDOWS></span>
+        <input type="text" id="cmd-input" autocomplete="off" autofocus>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aktivitetsfältet -->
+  <div class="taskbar">
+    <button class="start-button">
+      <!-- Cute Windows retro slanted flag -->
+      <svg viewBox="0 0 16 16" width="16" height="16" style="margin-right: 4px;">
+        <rect x="1" y="2" width="6" height="5" fill="#ff3333" />
+        <rect x="8" y="1" width="6" height="5" fill="#33cc33" />
+        <rect x="1" y="8" width="6" height="5" fill="#3333ff" />
+        <rect x="8" y="7" width="6" height="5" fill="#ffcc00" />
+      </svg>
+      Start
+    </button>
+    <div style="flex-grow: 1;"></div>
+    <div style="padding: 0 5px; border: 1px inset; font-size: 11px;">12:00 PM</div>
+  </div>
+
+  <!-- Glitch/Gravitations-partikelduk -->
+  <canvas id="gravity-particles" style="position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2;"></canvas>
+
+  <!-- Länka till JavaScript-filen -->
+  <script src="scripts.js"></script>
+</body>
+</html>
